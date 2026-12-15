@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class App {
     public static void main(String[] args) throws Exception {
         String des = "";
@@ -10,12 +12,18 @@ public class App {
                 if (asci[j] - 3 < 65) {
                     des += (char) (90 - (3 - (65 - asci[j])));
                 } else {
-                    des += (char) (asci[j] - 3);
+                    if (asci[j] - 3 < 97) {
+                        des += (char) (122 - (3 - (97 - asci[j])));
+                    } else {
+                        des += (char) (asci[j] - 3);
+                    }
                 }
             } else {
                 des += asci[j];
             }
+
+            System.out.println(des);
         }
-        System.out.println(des);
+
     }
 }
